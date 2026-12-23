@@ -1,5 +1,5 @@
 /* 离线缓存：整站存进设备，之后先读本机的，联网时在后台换新版 */
-const V = 'hci26-12231631-92421c84';
+const V = 'hci26-12231633-3782ed9a';
 const HOME = new URL('./', self.location).href;
 const EXTRA = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil((async () => {

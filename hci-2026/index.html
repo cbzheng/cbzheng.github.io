@@ -5,7 +5,7 @@
 <title>HCI 2026 论文精选</title>
 <meta name="claude:search" content="2026 年人机交互论文的中文精选和综述网站。90 篇论文来自 CHI、UIST、IUI、VIS、TVCG、TOCHI、Nature 系、Science、ICLR、ICML、NeurIPS，分 12 个主题，每篇有一句英文原文、总结和解读。可以按主题、会议、获奖筛选和搜索，也能标记读过。外观像苹果官网：黑色首屏上是一片彩色蜂窝，每个圆是一篇论文。也可以叫文献综述、reading list、literature review。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="hci26-12231631-92421c84">
+<meta name="version" content="hci26-12231633-3782ed9a">
 <meta name="description" content="2026 年人机交互论文的中文精选：90 篇，12 个主题，每篇有总结和解读，可离线阅读。">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#000000"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HCI 2026"><meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -258,7 +258,7 @@ dialog::backdrop{background:var(--shade);-webkit-backdrop-filter:blur(14px);back
 .one{font-size:clamp(20px,2.4vw,24px);line-height:1.5;font-weight:600;margin-top:24px;text-wrap:pretty}
 .quote{margin-top:26px;border-radius:22px;background:var(--soft);padding:clamp(22px,3.4vw,34px)}.quote q{font-size:clamp(21px,2.8vw,29px);line-height:1.3;display:block}.quote p{margin-top:12px;color:var(--ink2)}.quote small{display:block;margin-top:14px;font-size:14px;color:var(--ink2)}
 .facts{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.15fr) minmax(0,1.15fr);gap:0;margin-top:26px;border-block:1px solid var(--line)}.facts div{padding:14px 20px 14px 0}.facts dt{font-size:13px;color:var(--ink2)}.facts dd{font-weight:600;font-size:16px;line-height:1.4}
-.sb h3{font-size:21px;margin:34px 0 8px}.sb h3+p+p{margin-top:.8em}.my{margin-top:34px;border-radius:22px;background:var(--soft);padding:clamp(20px,3.2vw,30px)}.my h3{margin-top:0}.my .c{white-space:normal}.sb li{padding:12px 0;border-top:1px solid var(--line)}.sb li:first-child{border:0;padding-top:2px}
+.sb h3{font-size:21px;margin:34px 0 8px}.ps p+p{margin-top:.8em}.my{margin-top:34px;border-radius:22px;background:var(--soft);padding:clamp(20px,3.2vw,30px)}.my h3{margin-top:0}.my .c{white-space:normal}.sb li{padding:12px 0;border-top:1px solid var(--line)}.sb li:first-child{border:0;padding-top:2px}
 .tm{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.tm span{background:var(--soft);border-radius:12px;padding:8px 13px;font-size:15px;line-height:1.4}.tm i{font-style:normal;color:var(--ink2);margin-left:6px}
 .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.go .s{background:var(--pill);color:var(--link)}.go .s:hover{background:var(--pill)}
 .nx{display:flex;align-items:center;gap:14px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);color:var(--ink)}.nx:hover{text-decoration:none}.nx .ic{width:48px;height:48px;border-radius:11px;font-size:16px;flex:none}.nx small{display:block;color:var(--ink2);font-size:13px}.nx b{font-weight:600;line-height:1.35;display:block}
@@ -498,7 +498,7 @@ function open(k){
 <p class="one">${esc(p.one)}</p>
 <figure class="quote"><q lang="en">${esc(p.q)}</q><p>${esc(p.qz)}</p><small>原文，${esc(p.cite)}</small></figure>
 <dl class="facts"><div><dt>类型</dt><dd>${esc(p.m)}</dd></div><div><dt>规模</dt><dd>${esc(p.n)}</dd></div><div><dt>这篇解读依据</dt><dd>${esc(p.b)}</dd></div></dl>
-${p.w?`<h3>为什么做</h3><p>${esc(p.w)}</p>`:''}<h3>怎么做的</h3>${(p.s2||[p.how]).map(x=>`<p>${rich(x)}</p>`).join('')}<h3>发现了什么</h3><ul>${(p.rs||p.found).map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${p.d?`<h3>作者怎么说</h3><p>${esc(p.d)}</p>`:''}${p.l?`<h3>局限</h3><p>${esc(p.l)}</p>`:''}<div class="my"><h3>怎么看</h3><p>${rich(p.read)}</p></div>
+${p.w?`<h3>为什么做</h3><p>${esc(p.w)}</p>`:''}<h3>怎么做的</h3><div class="ps">${(p.s2||[p.how]).map(x=>`<p>${rich(x)}</p>`).join('')}</div><h3>发现了什么</h3><ul>${(p.rs||p.found).map(x=>`<li>${rich(x)}</li>`).join('')}</ul>${p.d?`<h3>作者怎么说</h3><p>${esc(p.d)}</p>`:''}${p.l?`<h3>局限</h3><p>${esc(p.l)}</p>`:''}<div class="my"><h3>怎么看</h3><p>${rich(p.read)}</p></div>
 <h3>术语</h3><div class="tm">${p.terms.map(([e,z])=>`<span><b lang="en">${esc(e)}</b><i>${esc(z)}</i></span>`).join('')}</div>
 <div class="go">${links.map(([n,u],j)=>`<a class="btn${j?' s':''}" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('')}<button class="btn s" id="rd"></button></div>
 ${b?`<a class="nx" href="#p-${b.k}" style="${C(b)}"><div class="ic" aria-hidden="true">${esc(b.tag)}</div><div><small>下一篇</small><b>${tt(b.zh)}</b></div></a>`:''}</div>`;
@@ -544,7 +544,7 @@ Promise.resolve().then(()=>JSON.parse($('data').textContent)).then(j=>{
  const h=window.claude?.hot;h?.snapshot?.(()=>({q:$('q').value,v:$('v').value}));h?.ready?h.ready(boot):boot(h?.data);
 }).catch(()=>{$('none').textContent='论文数据没有载入成功，刷新一下试试。'});
 /* 离线：存好了才说存好了 */
-{const O=$('off'),say=(s,ok)=>{O.textContent=s;O.classList.toggle('ok',!!ok)},V=document.querySelector('meta[name=version]').content,STAMP='12 月 23 日 16:31';
+{const O=$('off'),say=(s,ok)=>{O.textContent=s;O.classList.toggle('ok',!!ok)},V=document.querySelector('meta[name=version]').content,STAMP='12 月 23 日 16:33';
 const has=async()=>{try{const c=await caches.open(V),r=await c.match(new URL('./',location).href);return!!r&&(await r.text()).includes(V)}catch{return false}};
 const done=()=>say('✓ 已存到这台设备，断网也能看（'+STAMP+' 详细版）',1);
 if(location.protocol==='file:')say('这是单个文件，断网也能看（'+STAMP+' 详细版）',1);
