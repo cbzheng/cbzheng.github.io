@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>读全文</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="version" content="hci26-12231638-3decabfc"><meta name="theme-color" content="#121213"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;background:#1c1c1e;color:#f5f5f7;font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei UI","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+a{color:#4aa8ff;text-decoration:none}
+.top{position:fixed;left:0;right:0;top:0;height:52px;z-index:5;display:flex;align-items:center;gap:4px;padding:0 10px;background:rgba(18,18,19,.95);font-size:15px}
+.top a,.top button{flex:none;min-width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:#4aa8ff;font:inherit;font-size:16px;cursor:pointer;padding:0 8px}.top button{font-size:22px}
+.top b{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top span{flex:none;color:#b4b4ba;font-size:14px;font-variant-numeric:tabular-nums}
+.info{max-width:760px;margin:0 auto;padding:74px 20px 14px}.info h1{font-size:22px;line-height:1.35;margin:0 0 8px;font-weight:600}.info p{margin:0 0 6px;color:#b4b4ba;font-size:14px}
+#wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#pages{margin:0 auto;width:calc(min(100vw,980px)*var(--z,1))}
+.pg{position:relative;background:#fff;margin:0 0 10px;aspect-ratio:17/22}.pg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.end{text-align:center;padding:24px 20px 60px}
+:focus-visible{outline:3px solid #4aa8ff;outline-offset:-3px}
+</style>
+</head>
+<body>
+<div class="top"><a id="back" href="./#papers" aria-label="返回">‹ 返回</a><b id="t"></b><span id="n"></span><button id="out" aria-label="缩小">−</button><button id="in" aria-label="放大">＋</button></div>
+<div class="info"><h1 id="h"></h1><p id="who"></p><p id="lic"></p><p id="msg" role="status">正在打开</p></div>
+<div id="wrap"><div id="pages"></div></div><p class="end"><a id="back2" href="./#papers">回到这篇的总结 ›</a></p>
+<script type="application/json" id="m">{"sabotage": {"zh": "智能体暗中搞破坏，开发者发现得了吗", "en": "Coding with the Enemy: Can Human Developers Detect AI Agent Sabotage?", "au": "Jingheng Ye、Huiqi Zou、Simon Yu、Weiyan Shi", "v": "NeurIPS 2026", "x": "2606.05647v3"}, "syc-science": {"zh": "讨好的 AI：让人更觉得自己对，也更想用它", "en": "Sycophantic AI decreases prosocial intentions and promotes dependence", "au": "Myra Cheng、Cinoo Lee、Pranav Khadpe、Sunny Yu、Dyllan Han、Dan Jurafsky", "v": "Science 2026", "x": "2510.01395v1"}, "lost-multiturn": {"zh": "大模型在多轮对话里会走丢", "en": "LLMs Get Lost In Multi-Turn Conversation", "au": "Philippe Laban、Hiroaki Hayashi、Yingbo Zhou、Jennifer Neville", "v": "ICLR 2026", "x": "2505.06120v1"}, "reactive-writers": {"zh": "反应式写作：跟着 AI 建议走，自己却不觉得", "en": "Reactive Writers: How Co-Writing with AI Changes How We Engage with Ideas", "au": "Advait Bhat、Marianne Aubin Le Quéré、Mor Naaman、Maurice Jakesch", "v": "CHI 2026", "x": "2603.10374v1"}, "partnering": {"zh": "让模型改写还是让它提问，创意结果差在哪", "en": "Partnering with Generative AI: Experimental Evaluation of Model-Led and Human-Led Interaction in Human-AI Co-Creation", "au": "Sebastian Maier、Manuel Schneider、Stefan Feuerriegel", "v": "CHI 2026", "x": "2510.23324v3"}, "when-check": {"zh": "智能体干活时，多久让人确认一次", "en": "When Should Users Check? Modeling Confirmation Frequency in Multi-Step Agentic AI Tasks", "au": "Jieyu Zhou、Aryan Roy、Sneh Gupta、Daniel Weitekamp、Christopher J. MacLellan", "v": "CHI 2026", "x": "2510.05307v4"}, "attrib-grad": {"zh": "归因梯度：引用角标一层层展开看证据", "en": "Attribution Gradients: Incrementally Unfolding Citations for Critical Examination of Attributed AI Answers", "au": "Hita Kambhamettu、Alyssa Hwang、Philippe Laban、Andrew Head", "v": "UIST 2026", "x": "2510.00361v3"}, "cocoa": {"zh": "Cocoa：人和智能体共用一份计划", "en": "Cocoa: Co-Planning and Co-Execution with AI Agents", "au": "K. J. Kevin Feng、Kevin Pu、Matt Latzke、Tal August、Pao Siangliulue、Jonathan Bragg … Joseph Chee Chang（共 9 人）", "v": "CHI 2026", "x": "2412.10999v4"}, "feedbackwriter": {"zh": "助教借 AI 写批注，学生改稿更好了", "en": "AI-Mediated Feedback Improves Student Revisions: A Randomized Trial with FeedbackWriter in a Large Undergraduate Course", "au": "Xinyi Lu、Kexin Phyllis Ju、Mitchell Dudley、Larissa Sano、Xu Wang", "v": "CHI 2026", "x": "2602.16820v2"}}</script>
+<script src="pdfjs/pdf.min.js"></script>
+<script>
+{const $=i=>document.getElementById(i),M=JSON.parse($('m').textContent),k=decodeURIComponent(location.hash.slice(1)),m=M[k];
+addEventListener('hashchange',()=>location.reload());
+const POS='hci26.pos.'+k;let z=1,doc,pg=[],ready=false;
+const say=s=>$('msg').textContent=s;
+if(!m){say('没有这篇的全文。')}else{
+document.title=m.zh;$('t').textContent=m.zh;$('h').textContent=m.en;$('who').textContent=m.au+'，'+m.v;
+$('lic').innerHTML=`作者以 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 许可发布，文件未改动。来源 <a href="https://arxiv.org/abs/${m.x}" target="_blank" rel="noopener">arXiv:${m.x}</a> · <a href="pdf/${k}.pdf">打开原 PDF</a>`;
+$('back').href=$('back2').href='./#p-'+k;
+const draw=async(p)=>{if(p.busy||!p.near)return;const w=Math.min(p.e.clientWidth*Math.min(devicePixelRatio||1,3)*(innerWidth<700?1.7:1.15),2600);if(p.w&&Math.abs(p.w-w)<w*.12)return;p.busy=true;
+ try{const q=await doc.getPage(p.i),v=q.getViewport({scale:w/q.getViewport({scale:1}).width}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);
+ await q.render({canvasContext:c.getContext('2d',{alpha:false}),viewport:v}).promise;if(p.near){p.e.replaceChildren(c);p.w=w}else{c.width=c.height=0}}catch(e){console.warn(e)}
+ p.busy=false;if(p.near&&!p.w)draw(p)};
+const drop=p=>{const c=p.e.firstChild;if(c){c.width=c.height=0;c.remove()}p.w=0};
+const io=new IntersectionObserver(es=>{for(const e of es){const p=pg[e.target.dataset.i-1];p.near=e.isIntersecting;p.near?draw(p):drop(p)}},{rootMargin:'90% 0px 110% 0px'});
+const at=()=>{const y=innerHeight*.4;for(const p of pg){const r=p.e.getBoundingClientRect();if(r.bottom>y)return[p.i,Math.max(0,(y-r.top)/r.height)]}return[pg.length,0]};
+const go=([i,f])=>{const r=pg[Math.min(i,pg.length)-1].e.getBoundingClientRect();scrollTo(0,scrollY+r.top+r.height*f-innerHeight*.4)};
+let tm;addEventListener('scroll',()=>{if(!ready)return;const[i,f]=at();$('n').textContent=i+'/'+pg.length;clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem(POS,JSON.stringify([i,+f.toFixed(3)]))}catch{}},300)},{passive:true});
+const zoom=d=>{const a=at(),X=$('wrap'),cx=(X.scrollLeft+X.clientWidth/2)/X.scrollWidth;z=Math.max(1,Math.min(3,+(z*d).toFixed(2)));document.documentElement.style.setProperty('--z',z);X.scrollLeft=cx*X.scrollWidth-X.clientWidth/2;go(a);pg.forEach(p=>p.near&&draw(p))};
+$('in').onclick=()=>zoom(1.4);$('out').onclick=()=>zoom(1/1.4);
+addEventListener('resize',()=>pg.forEach(p=>p.near&&draw(p)));
+(async()=>{
+ const get=async u=>{const r=await fetch(u);if(!r.ok)throw new Error(u);return r};
+ pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([await(await get('pdfjs/pdf.worker.min.js')).text()],{type:'text/javascript'}));
+ const data=await(await get('pdf/'+k+'.pdf')).arrayBuffer();
+ doc=await pdfjsLib.getDocument({data,isEvalSupported:false,useSystemFonts:true}).promise;
+ const v=(await doc.getPage(1)).getViewport({scale:1});
+ for(let i=1;i<=doc.numPages;i++){const e=document.createElement('div');e.className='pg';e.dataset.i=i;e.style.aspectRatio=v.width+'/'+v.height;$('pages').append(e);pg.push({i,e})}
+ say('');$('msg').hidden=true;pg.forEach(p=>io.observe(p.e));ready=true;$('n').textContent='1/'+pg.length;
+ try{const s=JSON.parse(localStorage.getItem(POS));if(s&&(s[0]>1||s[1]>.5))go(s)}catch{}
+})().catch(e=>{console.warn(e);say(navigator.onLine?'这篇没打开，刷新一下再试。':'这篇还没存到这台设备，联网时先在首页等全文存好。')});
+}}
+</script>
+</body>
+</html>
